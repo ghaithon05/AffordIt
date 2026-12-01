@@ -1,9 +1,9 @@
 
 import 'package:affordit/allowance.dart';
 import 'package:flutter/material.dart';
-import 'Budget.dart';
+import 'budget.dart';
 import 'widget.dart';
-
+import 'Checker.dart';
 class Home extends StatefulWidget {
   const Home({super.key});
 
@@ -65,6 +65,15 @@ class _HomeState extends State<Home> {
             },
                 child: const Text('Daily allowance', style: TextStyle(fontSize: 24),)),
             const SizedBox(height: 20,),
+            ElevatedButton(
+                onPressed:() {
+                  calculate;
+                  Navigator.push(context, MaterialPageRoute(
+                      builder: (context) => Checker(budget: bud)),
+                  );
+                },
+             child: const Text('Purchase Check', style: TextStyle(fontSize: 24),),
+            ),
             Text('$bud'),
           ],
         ),

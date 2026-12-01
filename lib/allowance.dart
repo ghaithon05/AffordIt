@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'Budget.dart';
+import 'budget.dart';
 
 class allowance extends StatelessWidget{
   final Budget bud;

@@ -17,6 +17,15 @@ class Budget {
   double getWeeklyAllowance(){
     return getDailyAllowance()*7;
   }
+  String getVerdict(double price){
+    if(price <= getDailyAllowance()){
+      return 'Yes you can purchase';
+    }
+    if(price <= getWeeklyAllowance()){
+      return 'Consider Carefully before purchasing';
+    }
+    return 'no don\'t purchase';
+  }
   @override
   String toString() {
     return 'Income: $income Bills: $bills Savings: $monthlySavings';
