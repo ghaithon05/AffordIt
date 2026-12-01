@@ -1,6 +1,7 @@
-import 'package:affordit/widget.dart';
+
+import 'package:affordit/allowance.dart';
 import 'package:flutter/material.dart';
-import 'budget.dart';
+import 'Budget.dart';
 import 'widget.dart';
 
 class Home extends StatefulWidget {
@@ -11,7 +12,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  Budget budget = Budget();
+  Budget bud = Budget();
   double _income = 0, _bills = 0, _savings = 0;
 
   void updateIncome(String text) {
@@ -28,9 +29,9 @@ class _HomeState extends State<Home> {
 
   void calculate() {
     setState(() {
-      budget.income = _income;
-      budget.bills = _bills;
-      budget.monthlySavings = _savings;
+      bud.income = _income;
+      bud.bills = _bills;
+      bud.monthlySavings = _savings;
     });
   }
 
@@ -58,7 +59,13 @@ class _HomeState extends State<Home> {
               child: const Text('Calculate', style: TextStyle(fontSize: 24.0)),
             ),
             const SizedBox(height: 20.0),
-            Text('$budget'),
+            ElevatedButton(onPressed:() {
+              calculate();
+              Navigator.push(context, MaterialPageRoute(builder: (context) => allowance(bud: bud)),);
+            },
+                child: const Text('Daily allowance', style: TextStyle(fontSize: 24),)),
+            const SizedBox(height: 20,),
+            Text('$bud'),
           ],
         ),
       ),
